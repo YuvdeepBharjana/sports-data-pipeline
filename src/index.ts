@@ -1,7 +1,9 @@
+import "./db/connection";
+import { createTables } from "./db/schema";
 import { fetchOdds } from "./ingestion/apiFetcher";
 
 async function main() {
-  console.log("Starting sports data ingestion...");
+  await createTables();
   await fetchOdds();
 }
 
