@@ -30,5 +30,27 @@ export async function createTables(): Promise<void> {
     )
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pipeline_runs (
+      id SERIAL PRIMARY KEY,
+      run_time TIMESTAMP DEFAULT NOW(),
+      status TEXT NOT NULL,
+      events_processed INTEGER DEFAULT 0,
+      error_message TEXT
+    )
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS rejected_odds (
+      id SERIAL PRIMARY KEY,
+      event_id TEXT,
+      bookmaker_id INTEGER,
+      team TEXT,
+      price NUMERIC,
+      reason TEXT,
+      created_at TIMESTAMP DEFAULT NOW()
+    )
+  `);
+
   console.log("Database tables created");
 }
